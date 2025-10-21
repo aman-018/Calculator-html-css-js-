@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f0f0f0;
+    }
+
+    .calculator {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      padding: 1rem;
+    }
+
+    .display {
+      background: #222;
+      color: #0f0;
+      font-size: 2.5rem;
+      padding: 1rem;
+      border-radius: 5px;
+      text-align: right;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .span-two {
+      grid-column: span 2;
+    }
+
+    button {
+      font-size: 1.5rem;
+      padding: 1rem;
+      border: none;
+      border-radius: 10px;
+      background: #e0e0e0;
+      cursor: pointer;
+      transition: background 0.5s ease;
+    }
+
+    button:focus {
+      outline: 2px solid #007acc;
+    }
+
+    button:hover {
+      background: #ccc;
+    }
+
+    @media (max-width: 500px) {
+      .display {
+        font-size: 2rem;
+      }
+
+      button {
+        font-size: 1.25rem;
+        padding: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="span-two" data-action="clear">C</button>
+      <button data-action="delete">⌫</button>
+      <button data-value="/">÷</button>
+
+      <button data-value="7">7</button>
+      <button data-value="8">8</button>
+      <button data-value="9">9</button>
+      <button data-value="*">×</button>
+
+      <button data-value="4">4</button>
+      <button data-value="5">5</button>
+      <button data-value="6">6</button>
+      <button data-value="-">-</button>
+
+      <button data-value="1">1</button>
+      <button data-value="2">2</button>
+      <button data-value="3">3</button>
+      <button data-value="+">+</button>
+
+      <button class="span-two" data-value="0">0</button>
+      <button data-value=".">.</button>
+      <button data-action="equals">=</button>
+    </div>
+  </main>
+
+    <script>
+        const display = document.getElementById('display');
+        const buttons = document.querySelectorAll('button');
+
+        let currentInput = '';
+
+        function updateDisplay() {
+            display.textContent = currentInput || '0';
+        }
+
+        buttons.forEach(button => {
+            const value = button.dataset.value;
+            const action = button.dataset.action;
+
+            button.addEventListener('click', () => {
+                if (value !== undefined) {
+                    currentInput += value;
+                    updateDisplay();
+                } else if (action === 'clear') {
+                    currentInput = '';
+                    updateDisplay();
+                } else if (action === 'delete') {
+                    currentInput = currentInput.slice(0, -1);
+                    updateDisplay();
+                } else if (action === 'equals') {
+                    try {
+                        // Evaluate the expression
+                        const result = eval(currentInput);
+                        currentInput = result.toString();
+                        updateDisplay();
+                    } catch {
+                        currentInput = 'Error';
+                        updateDisplay();
+                        setTimeout(() => {
+                            currentInput = '';
+                            updateDisplay();
+                        }, 1500);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
